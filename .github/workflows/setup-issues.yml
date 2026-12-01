@@ -1,0 +1,72 @@
+name: Setup Lab Issues
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: setup-lab-issues
+  cancel-in-progress: false
+
+jobs:
+  create-issues:
+    name: Create missing lab issues
+    if: >-
+      github.repository != 'mburakunuvar/gh-copilot-across-multiple-surfaces-DEMO-DONT-DELETE' &&
+      !github.event.repository.is_template &&
+      !github.event.repository.fork
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create missing exercises from issue templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          existing_titles="$RUNNER_TEMP/lab-issue-titles.txt"
+          body="$RUNNER_TEMP/lab-issue-body.md"
+          gh api --paginate "repos/$REPO/issues?state=all&per_page=100" \
+            --jq '.[] | select(.pull_request == null) | .title' > "$existing_titles"
+
+          shopt -s nullglob
+          templates=(.github/ISSUE_TEMPLATE/[0-9][0-9]-*.md)
+          if [ "${#templates[@]}" -eq 0 ]; then
+            echo "No lab issue templates found." >&2
+            exit 1
+          fi
+
+          created=0
+          skipped=0
+          for template in "${templates[@]}"; do
+            title=$(awk -F '"' '/^title: / { print $2; exit }' "$template")
+            assigned_agent=$(awk -F '"' '/^assigned-agent: / { print $2; exit }' "$template")
+            if [ -z "$title" ] || [ -z "$assigned_agent" ]; then
+              echo "Missing quoted title or assigned-agent in $template." >&2
+              exit 1
+            fi
+
+            if grep -Fxq -- "$title" "$existing_titles"; then
+              echo "Keeping existing exercise: $title"
+              skipped=$((skipped + 1))
+              continue
+            fi
+
+            awk 'BEGIN { delimiters = 0 }
+              /^---\r?$/ && delimiters < 2 { delimiters++; next }
+              delimiters == 2 { sub(/\r$/, ""); print }' "$template" > "$body"
+            echo "Creating exercise: $title (assigned-agent: $assigned_agent)"
+            gh issue create --repo "$REPO" --title "$title" --body-file "$body"
+            printf '%s\n' "$title" >> "$existing_titles"
+            created=$((created + 1))
+          done
+
+          echo "Created $created exercise(s); kept $skipped existing exercise(s)." | tee -a "$GITHUB_STEP_SUMMARY"
