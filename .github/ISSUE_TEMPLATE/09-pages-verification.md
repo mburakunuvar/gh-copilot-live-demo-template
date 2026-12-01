@@ -1,7 +1,7 @@
 ---
-name: "Step 10 — Verify GitHub Pages"
+name: "Step 9 — Verify GitHub Pages"
 about: "Verify the completed site on GitHub Pages"
-title: "10- Verify GitHub Pages"
+title: "9- Verify GitHub Pages"
 assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
@@ -15,17 +15,17 @@ GH-Copilot-CLI-fleet
 Use Copilot CLI `/fleet` to inspect the repository and deployment status, then perform the final check in your browser. Work directly on `main`; do not create a branch or PR.
 
 ## Before you start
-- Steps 1–9 are complete, including `4- Review the Web UI Page with Copilot` and `9- GH Copilot Code Review Page`.
+- Steps 1–8 are complete, including `8- GH Copilot Code Review Page`.
 - All page changes are on `main`.
 
 Find exercises by their titles in the README, not by issue number. GitHub issue numbers may differ from lab step numbers.
 
 ## Suggested prompt
-> /fleet Help me complete the "10- Verify GitHub Pages" exercise. Find the issues for Steps 1–9 by their numbered titles in the README, check that they are complete and the page changes are on main, inspect the latest Pages deployment, and report the live URL. Do not create a branch or PR or close this issue yet; I will check the deployed pages in my browser first.
+> /fleet Help me complete the "9- Verify GitHub Pages" exercise. Find the issues for Steps 1–8 by their numbered titles in the README, check that they are complete and the page changes are on main, inspect the latest Pages deployment, and report the live URL. Do not create a branch or PR. Record the URL and close this issue after verification.
 
 ## Steps
 
-1. Confirm the issues for Steps 1–9 are closed and the page changes are on `main`.
+1. Confirm the issues for Steps 1–8 are closed and the page changes are on `main`.
 2. Wait for the latest GitHub Pages deployment to complete. Check **Settings → Pages** and the **Actions** tab if the site has not updated.
 3. Open the URL shown in **Settings → Pages**. Verify the home page, all six topic links (including **GH Copilot Code Review**), and each `Back to Home` link. Use the deployed URL, not only local files.
 4. Record the live URL and verification results in this issue.
@@ -37,4 +37,4 @@ Find exercises by their titles in the README, not by issue number. GitHub issue 
 - [ ] This issue records the live URL and the verification results.
 
 ## Completion
-Close this issue when all acceptance criteria are met. The lab is complete.
+Record the URL and verification results, then close this issue. The lab is complete.

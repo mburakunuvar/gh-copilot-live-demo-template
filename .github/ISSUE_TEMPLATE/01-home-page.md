@@ -28,7 +28,7 @@ Start Copilot CLI in the repository and use `/fleet` with the suggested prompt.
 Confirm that the **Setup Lab Issues** workflow succeeded. In your own lab repository, work directly on local `main` and ensure it is up to date. Do not create a branch or PR. You do not need GitHub Pages enabled to preview the site locally.
 
 ## Suggested prompt
-> /fleet Complete the "1- Scaffold and Beautify the Home Page" issue on local main. Follow its requirements, create a consistent responsive style for the home and topic pages, and preserve their filenames and relative navigation links. Coordinate edits so agents do not modify the same file concurrently. Do not create a branch or PR, commit, push, or close the issue; I will review the changes before deploying in Step 2.
+> /fleet Complete the "1- Scaffold and Beautify the Home Page" issue on local main. Follow its requirements, create a consistent responsive style for the home and topic pages, and preserve their filenames and relative navigation links. Do not create a branch or PR. When complete, commit and push the changes to main, then close the issue.
 
 ## Acceptance criteria
 - [ ] The home page has the requested title, introduction, and five clearly labeled navigation buttons.
@@ -36,6 +36,6 @@ Confirm that the **Setup Lab Issues** workflow succeeded. In your own lab reposi
 - [ ] The pages share a readable style that works on narrow screens and with keyboard navigation.
 
 ## Completion
-1. Review the diff and preview the pages locally.
-2. Once the changes meet the acceptance criteria, close this issue and leave the reviewed changes on local `main`.
+1. Commit and push the changes directly to `main`.
+2. Close this issue after the changes are on `main`.
 3. Continue to `2- GitHub Pages Setup`, where the site changes are committed and pushed before deployment.

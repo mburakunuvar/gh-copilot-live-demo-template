@@ -1,7 +1,7 @@
 ---
-name: "Step 6 — GH Copilot CLI Page"
+name: "Step 5 — GH Copilot CLI Page"
 about: "Build the GH Copilot CLI child page"
-title: "6- GH Copilot CLI Page"
+title: "5- GH Copilot CLI Page"
 assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
@@ -23,7 +23,7 @@ Start Copilot CLI in the repository and use `/fleet`. Work directly on local `ma
 Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. This page can be built alongside the other topic pages, provided each file has only one editor at a time.
 
 ## Suggested prompt
-> /fleet Complete the "6- GH Copilot CLI Page" issue. Update only gh-copilot-cli.html, explain a terminal-based Copilot workflow using the linked reference, match the home page style, and include a Back to Home link. Do not create a branch or PR, commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "5- GH Copilot CLI Page" issue. Update only gh-copilot-cli.html, explain a terminal-based Copilot workflow using the linked reference, match the home page style, and include a Back to Home link. Do not create a branch or PR. Commit and push the changes to main, then close the issue.
 
 ## Acceptance criteria
 - [ ] The page explains a practical terminal workflow, rather than only listing a link.
@@ -31,5 +31,5 @@ Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. T
 - [ ] The page matches the home page and remains readable on narrow screens.
 
 ## Completion
-1. Review the generated changes and preview the page locally.
-2. Commit and push the reviewed changes directly to `main`, then close this issue.
+1. Commit and push the changes directly to `main`.
+2. Close this issue after the changes are on `main`.

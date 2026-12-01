@@ -1,7 +1,7 @@
 ---
-name: "Step 9 — GH Copilot Code Review Page"
+name: "Step 8 — GH Copilot Code Review Page"
 about: "Add a child page explaining GitHub Copilot code review"
-title: "9- GH Copilot Code Review Page"
+title: "8- GH Copilot Code Review Page"
 assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
@@ -20,7 +20,7 @@ Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. W
 Start Copilot CLI in the repository folder and use `/fleet`. Keep source research and content planning independent, and have one agent make the final edits.
 
 ## Suggested prompt
-> /fleet Complete the "9- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent expand the starter gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not create a branch or PR, commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "8- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent expand the starter gh-copilot-code-review.html and add its navigation link to index.html. Explain how Copilot's review feedback can assist a developer. Match the existing pages, link to the official overview, and include a Back to Home link. Do not create a branch or PR. Commit and push the changes to main, then close the issue.
 
 ## Acceptance criteria
 - [ ] The page explains Copilot code review and the developer's role in evaluating its feedback.
@@ -28,5 +28,5 @@ Start Copilot CLI in the repository folder and use `/fleet`. Keep source researc
 - [ ] The page matches the other topic pages and remains readable on narrow screens.
 
 ## Completion
-1. Review the changes to both files and preview the navigation locally.
-2. Commit and push the reviewed changes directly to `main`, then close this issue.
+1. Commit and push the changes directly to `main`.
+2. Close this issue after the changes are on `main`.

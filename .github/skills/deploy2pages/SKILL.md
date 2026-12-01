@@ -1,11 +1,11 @@
 ---
 name: deploy2pages
-description: Push the reviewed site to main, verify its GitHub Pages URL, and close the "2- GitHub Pages Setup" issue.
+description: Push the site to main, verify its GitHub Pages URL, and close the "2- GitHub Pages Setup" issue.
 ---
 
 # Deploy to GitHub Pages
 
-Use for Step 2 after the student configures **Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/(root)` → Save**. Saving can trigger a deployment of the existing remote `main` before the reviewed site is pushed.
+Use for Step 2 after the student configures **Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/(root)` → Save**. Saving can trigger a deployment of the existing remote `main` before the site changes are pushed.
 
 Work on `main`; do not create a branch or PR, change Pages settings, or stage `.github/skills/`. Never expose secrets.
 
@@ -16,14 +16,14 @@ Work on `main`; do not create a branch or PR, change Pages settings, or stage `.
    - Require the local branch to be `main` and root `index.html` to exist.
    - Require `gh repo view --json nameWithOwner --jq .nameWithOwner`, `git remote get-url origin`, and every URL from `git remote get-url --push --all origin` to identify the same student repository on GitHub.com, not a template or fork.
    - Never print credentials embedded in remote URLs.
-2. Review staged and unstaged changes, including a secret scan. Stop if unrelated files are staged. Stage only reviewed site files and required assets, never `.github/skills/`; inspect the staged diff and run `git diff --cached --check`. Commit if needed; do not amend commits.
+2. Check staged and unstaged changes, including a secret scan. Stop if unrelated files are staged. Stage only site files and required assets, never `.github/skills/`; run `git diff --cached --check`. Commit if needed; do not amend commits.
 3. Fetch `origin/main`, then report and inspect every local-only commit:
    ```bash
    git fetch origin main
    git rev-list --left-right --count origin/main...HEAD
    git log --oneline origin/main..HEAD
    ```
-   Stop if either `origin/main` is ahead or the histories have diverged. Stop rather than asking for an update unless the student explicitly re-runs the skill after reviewing the remote. If `HEAD` is only ahead, push once with `git push origin main`; never force-push.
+   Stop if either `origin/main` is ahead or the histories have diverged. Report that local `main` must be synchronized with the remote before rerunning the skill. If `HEAD` is only ahead, push once with `git push origin main`; never force-push.
 
 ## Verify
 
@@ -35,7 +35,7 @@ PAGES_URL="$(gh api "repos/$REPOSITORY/pages" --jq .html_url)" &&
 REMOTE_SHA="$(git ls-remote --exit-code origin refs/heads/main | awk '{print $1}')"
 ```
 
-Poll only the latest build for up to five minutes. Stop immediately if it reports `errored`; otherwise wait while `status != built` or `commit != REMOTE_SHA`. Confirm the reviewed commit matches `REMOTE_SHA`.
+Poll only the latest build for up to five minutes. Stop immediately if it reports `errored`; otherwise wait while `status != built` or `commit != REMOTE_SHA`. Confirm the deployed commit matches `REMOTE_SHA`.
 
 ```bash
 for attempt in $(seq 1 30); do
