@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> **Do not fork or clone the template for this exercise.** Create your own repository using **Use this template**, wait 20–30 seconds, and refresh the browser.
+> **Do not fork or clone the template for this exercise.** Create your own repository using **Use this template**, allow about a minute for setup, and refresh the browser.
 
 # GitHub Copilot in Action
 
@@ -10,7 +10,7 @@ Work directly on your lab repository's `main` branch. Do not create exercise bra
 ## Preparation
 
 1. Select **Use this template → Create a new repository**. Choose your own account or the organization provided by your instructor, set the default branch to `main`, and choose public visibility.
-2. Wait 20–30 seconds, refresh, and check that all ten exercise titles appear under **Issues**. If they do not, check **Actions → Setup Lab Issues**.
+2. Allow about a minute, refresh, and check that all ten exercise titles appear under **Issues**. If they do not, follow **Issue setup and recovery** below.
 3. Open **Code → Codespaces → Create codespace on main** and wait for the environment to load. Trust the repository if prompted. The dev container includes GitHub CLI and Copilot CLI.
 4. In the terminal, ensure local `main` is up to date, authenticate GitHub CLI if necessary, and start Copilot CLI:
 
@@ -20,6 +20,18 @@ Work directly on your lab repository's `main` branch. Do not create exercise bra
    ```
 
    Approve tool requests as appropriate. For each exercise, use its suggested `/fleet` prompt in Copilot CLI. Issue numbers may differ from step numbers; find exercises by their titles.
+
+## Issue setup and recovery
+
+GitHub does not copy issues when creating a repository from a template. The **Setup Lab Issues** action runs on the initial push to `main` and creates the ten exercises from `.github/ISSUE_TEMPLATE/`. These files are the source of truth for new student repositories; edits or extra issues made only in the template repository's Issues tab are not copied.
+
+The action skips template repositories and forks. It runs in each student's repository using its built-in `GITHUB_TOKEN` with `issues: write`; no personal access token or extra secret is needed. Later pushes and manual reruns create only missing exercises, matching titles across both open and closed issues. They do not duplicate, reopen, or overwrite existing exercises.
+
+If issues are missing:
+
+1. In the student's repository, open **Actions** and enable workflows if GitHub prompts you. Also ensure **Settings → General → Features → Issues** is enabled.
+2. Open **Setup Lab Issues → Run workflow**, select `main`, and run it.
+3. Check the run's summary for the number of exercises created or kept. If it fails, inspect the logs; an organization policy blocking Actions or issue-write access requires help from an administrator.
 
 ## Exercises
 

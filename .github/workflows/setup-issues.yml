@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
   group: setup-lab-issues
@@ -13,7 +14,6 @@ jobs:
   create-issues:
     name: Create missing lab issues
     if: >-
-      github.repository != 'mburakunuvar/gh-copilot-across-multiple-surfaces-DEMO-DONT-DELETE' &&
       !github.event.repository.is_template &&
       !github.event.repository.fork
     runs-on: ubuntu-latest
