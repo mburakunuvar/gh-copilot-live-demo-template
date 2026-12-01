@@ -2,7 +2,7 @@
 name: "Step 1 — Scaffold and Beautify the Home Page"
 about: "Scaffold and beautify index.html as an Explore GitHub Copilot overview"
 title: "1- Scaffold and Beautify the Home Page"
-assigned-agent: "GH-Copilot-in-IDE"
+assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
 ## Task
@@ -19,16 +19,16 @@ Scaffold and beautify the existing `index.html` as an **Explore GitHub Copilot**
 The topic pages (`gh-copilot-vscode.html`, `gh-copilot-web-ui.html`, `gh-copilot-cli.html`, `gh-copilot-sdk.html`, `gh-copilot-app.html`) already exist in the repo — update and beautify them to match the home page style.
 
 ## assigned-agent
-GH-Copilot-in-IDE
+GH-Copilot-CLI-fleet
 
 ## How to work
-Open your repository in VS Code, choose **Agent** mode in Copilot Chat, and send the suggested prompt.
+Start Copilot CLI in the repository and use `/fleet` with the suggested prompt.
 
 ## Before you start
-Confirm that the **Setup Lab Issues** workflow succeeded. In your own lab repository, switch to local `main` and pull the latest changes. Do not create a branch or PR for this exercise. You do not need GitHub Pages enabled to preview the site locally.
+Confirm that the **Setup Lab Issues** workflow succeeded. In your own lab repository, work directly on local `main` and ensure it is up to date. Do not create a branch or PR. You do not need GitHub Pages enabled to preview the site locally.
 
 ## Suggested prompt
-> Complete the "1- Scaffold and Beautify the Home Page" issue on my local main branch. Follow its requirements, create a consistent responsive style for the home and topic pages, and preserve their filenames and relative navigation links. Do not create a branch or PR, commit, push, or close the issue; I will review the changes before deploying it in Step 2.
+> /fleet Complete the "1- Scaffold and Beautify the Home Page" issue on local main. Follow its requirements, create a consistent responsive style for the home and topic pages, and preserve their filenames and relative navigation links. Coordinate edits so agents do not modify the same file concurrently. Do not create a branch or PR, commit, push, or close the issue; I will review the changes before deploying in Step 2.
 
 ## Acceptance criteria
 - [ ] The home page has the requested title, introduction, and five clearly labeled navigation buttons.

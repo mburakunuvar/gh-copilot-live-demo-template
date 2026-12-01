@@ -67,13 +67,12 @@ done
 
 If verification fails, report the blocker and leave issue #2 open.
 
-## Close the setup issues
+## Close the setup issue
 
-After all checks pass, give the student the clickable `PAGES_URL` and deployed commit. Reuse the verified repository, URL, and SHA to find and close exactly one open issue for each completed step:
+After all checks pass, give the student the clickable `PAGES_URL` and deployed commit. Reuse the verified repository, URL, and SHA to find and close exactly one open setup issue:
 
 ```bash
 for ISSUE_TITLE in \
-  "1- Scaffold and Beautify the Home Page" \
   "2- GitHub Pages Setup"; do
   ISSUE_NUMBER="$(gh issue list --repo "$REPOSITORY" --state open --limit 100 \
     --json number,title --jq --arg title "$ISSUE_TITLE" \

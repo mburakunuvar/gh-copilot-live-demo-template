@@ -2,7 +2,7 @@
 name: "Step 6 — GH Copilot CLI Page"
 about: "Build the GH Copilot CLI child page"
 title: "6- GH Copilot CLI Page"
-assigned-agent: "GH-Copilot-CLI"
+assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
 ## Task
@@ -14,16 +14,16 @@ Build a child page for **GH Copilot CLI**.
 - Use https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview for content.
 
 ## assigned-agent
-GH-Copilot-CLI
+GH-Copilot-CLI-fleet
 
 ## How to work
-Start `copilot` from the repository folder and send the suggested prompt directly. Do not use `/fleet` for this exercise.
+Start Copilot CLI in the repository and use `/fleet`. Work directly on local `main`; do not create a branch or PR.
 
 ## Before you start
-Complete `5- GH Copilot in VS Code Page` and confirm its PR is merged. Create `lab/cli-page` from the updated `main` as shown under **Start an exercise branch** in the README.
+Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. This page can be built alongside the other topic pages, provided each file has only one editor at a time.
 
 ## Suggested prompt
-> Complete the "6- GH Copilot CLI Page" issue. Update only gh-copilot-cli.html, explain a terminal-based Copilot workflow using the linked reference, match the home page style, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "6- GH Copilot CLI Page" issue. Update only gh-copilot-cli.html, explain a terminal-based Copilot workflow using the linked reference, match the home page style, and include a Back to Home link. Do not create a branch or PR, commit, push, or close the issue yet; I will review the changes first.
 
 ## Acceptance criteria
 - [ ] The page explains a practical terminal workflow, rather than only listing a link.
@@ -32,5 +32,4 @@ Complete `5- GH Copilot in VS Code Page` and confirm its PR is merged. Create `l
 
 ## Completion
 1. Review the generated changes and preview the page locally.
-2. Follow **Open a pull request** in the README to push your exercise branch, open a PR targeting `main`, and merge it after review.
-3. Close this issue only after the changes are on `main`.
+2. Commit and push the reviewed changes directly to `main`, then close this issue.

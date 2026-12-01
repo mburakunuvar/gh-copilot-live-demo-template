@@ -14,13 +14,13 @@ Explain what Copilot reviews, what feedback it provides, and how a person evalua
 GH-Copilot-CLI-fleet
 
 ## Before you start
-After the App page PR is merged, create `lab/code-review-page` from the updated `main` as shown under **Start an exercise branch** in the README.
+Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. Work directly on local `main`; do not create a branch or PR. This page can be built alongside the other topic pages, provided each file has only one editor at a time.
 
 ## How to work
 Start Copilot CLI in the repository folder and use `/fleet`. Keep source research and content planning independent, and have one agent make the final edits.
 
 ## Suggested prompt
-> /fleet Complete the "9- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent expand the starter gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "9- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent expand the starter gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not create a branch or PR, commit, push, or close the issue yet; I will review the changes first.
 
 ## Acceptance criteria
 - [ ] The page explains Copilot code review and the developer's role in evaluating its feedback.
@@ -29,5 +29,4 @@ Start Copilot CLI in the repository folder and use `/fleet`. Keep source researc
 
 ## Completion
 1. Review the changes to both files and preview the navigation locally.
-2. Follow **Open a pull request** in the README to push your branch, open a PR targeting `main`, and merge it after review.
-3. Close this issue once the changes are on `main`, then continue to `10- Verify GitHub Pages`.
+2. Commit and push the reviewed changes directly to `main`, then close this issue.

@@ -2,7 +2,7 @@
 name: "Step 3 — GH Copilot in Web UI Page"
 about: "Build the GH Copilot in Web UI child page"
 title: "3- GH Copilot in Web UI Page"
-assigned-agent: "GH-Copilot-on-Web"
+assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
 ## Task
@@ -17,21 +17,22 @@ Build a child page for **GH Copilot in Web UI**.
   - https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
 
 ## assigned-agent
-GH-Copilot-on-Web
+GH-Copilot-CLI-fleet
 
 ## How to work
-This is the first exercise that uses a separate branch and PR. On GitHub.com, select **Copilot** under this issue's **Assignees** and let Coding Agent create the branch and pull request targeting `main`.
+Start Copilot CLI in the repository and use `/fleet`. Work directly on local `main`; do not create a branch or PR.
 
 ## Before you start
 Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. The home page changes must be on `main` before Copilot starts.
+
+## Suggested prompt
+> /fleet Complete the "3- GH Copilot in Web UI Page" issue. Research the linked sources and update only gh-copilot-web-ui.html, matching the home page and including a Back to Home link. Do not create a branch or PR, commit, push, or close the issue; I will review the changes first.
 
 ## Acceptance criteria
 - [ ] The page explains both cloud agent and code review, rather than only listing links.
 - [ ] Both official reference links and the relative `Back to Home` link to `index.html` work.
 - [ ] The page matches the home page and remains readable on narrow screens.
-- [ ] A pull request targeting `main` is linked from this issue and left open for Step 4.
 
 ## Completion
-1. Inspect Copilot's pull request and preview the page locally. Request corrections if needed.
-2. Link the PR in this issue and mark it ready for review if it is a draft.
-3. Leave both the PR and this issue open for **4- Review the Web UI Page with Copilot**.
+1. Review the changes and preview the page locally.
+2. Leave the changes on local `main` for **4- Review the Web UI Page with Copilot**. Close this issue after the reviewed changes are committed and pushed to `main`.
